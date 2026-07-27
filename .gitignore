@@ -1,0 +1,31 @@
+# Environment / secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+env/
+.pytest_cache/
+*.egg-info/
+
+# Editors
+.idea/
+.vscode/
+arxiv-metadata-oai-snapshot.json
+
+# Database dumps and backups -- restore directly via pg_restore/psql, never through git
+*.dump
+backup_*.sql
+
+# Kaggle ingestion run artifacts (per-partition checkpoints, logs, run state)
+kaggle_*.json
+kaggle_*.log
+arxiv-metadata-oai-snapshot.json
+
+# Archives -- don't track a zip alongside its already-tracked extracted contents
+*.zip

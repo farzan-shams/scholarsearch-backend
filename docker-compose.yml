@@ -1,0 +1,32 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: scholarsearch_postgres
+    command: >
+      postgres
+      -c shared_buffers=4GB
+      -c effective_cache_size=12GB
+      -c maintenance_work_mem=512MB
+      -c work_mem=32GB
+      -c max_connections=50
+
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: scholar
+      POSTGRES_PASSWORD: scholar_dev_password
+      POSTGRES_DB: scholarsearch
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U scholar -d scholarsearch"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+
+
+volumes:
+  pgdata:
+    name: scholarsearch_pgdata
