@@ -1,0 +1,21 @@
+# Database (matches docker-compose.yml)
+POSTGRES_USER=scholar
+POSTGRES_PASSWORD=scholar_dev_password
+POSTGRES_DB=scholarsearch
+POSTGRES_HOST=localhost
+POSTGRES_PORT=5432
+
+# Auth: required, the API will not start without it.
+# Generate one with: python -c "import secrets; print(secrets.token_urlsafe(48))"
+JWT_SECRET_KEY=change-me
+
+# Email (verification and password reset)
+RESEND_API_KEY=
+EMAIL_FROM=ScholarSearch <noreply@example.com>
+EMAIL_REPLY_TO=
+FRONTEND_BASE_URL=http://localhost:3000
+
+# Data sources (optional; raise API rate limits)
+OPENALEX_API_KEY=
+OPENALEX_MAILTO=you@example.com
+S2_API_KEY=
